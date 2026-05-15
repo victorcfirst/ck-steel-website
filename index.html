@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ร้าน ซี เค | CK Steel รับซื้อเศษเหล็ก ขี้กลึงเหล็ก</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --navy: #1e3a5f;
+    --navy-dark: #152a47;
+    --gold: #d4a44a;
+    --gold-light: #e6c378;
+    --cream: #faf7f0;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f5;
+    --gray-200: #e9ecef;
+    --gray-500: #6c757d;
+    --gray-700: #495057;
+    --gray-900: #212529;
+  }
+  body {
+    font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+    color: var(--gray-900);
+    line-height: 1.6;
+    background: var(--cream);
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* === NAVBAR === */
+  nav {
+    background: var(--navy);
+    color: white;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .nav-inner { display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { display: flex; align-items: center; gap: 12px; }
+  .nav-logo-text { font-weight: 900; font-size: 20px; letter-spacing: 2px; }
+  .nav-logo-text span { color: var(--gold-light); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+  .mobile-toggle { display: none; background: none; border: none; color: white; cursor: pointer; padding: 4px; }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white;
+    padding: 80px 0 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(212,164,74,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 30%, rgba(212,164,74,0.06) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-logo { display: inline-block; margin-bottom: 24px; }
+  .hero-logo svg { width: 160px; height: auto; }
+
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+  }
+  .hero h1 .accent { color: var(--gold-light); }
+  .hero .tagline {
+    font-size: 20px;
+    margin-bottom: 32px;
+    color: rgba(255,255,255,0.85);
+  }
+  .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 2px solid transparent;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-dark);
+  }
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: white;
+    border-color: rgba(255,255,255,0.3);
+  }
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.1);
+    border-color: white;
+  }
+
+  /* === SECTIONS === */
+  section { padding: 80px 0; }
+  .section-header { text-align: center; margin-bottom: 48px; }
+  .section-label {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .section-subtitle {
+    font-size: 17px;
+    color: var(--gray-500);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* === PRICE TABLE === */
+  .price-section { background: white; }
+  .price-update {
+    padding: 12px 20px;
+    background: var(--gray-50);
+    border-radius: 8px;
+    display: inline-block;
+    color: var(--gray-700);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .price-update strong { color: var(--navy); }
+  .price-update-wrap { text-align: center; margin-bottom: 32px; }
+
+  .price-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .price-card {
+    background: white;
+    border: 1px solid var(--gray-200);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .price-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(30,58,95,0.08);
+    border-color: var(--gold);
+  }
+  .price-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gold);
+  }
+  .price-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .price-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .price-badge {
+    background: var(--gray-100);
+    color: var(--gray-700);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .price-badge.hot { background: #fff5e6; color: #b45309; }
+  .price-value {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--navy);
+    margin: 8px 0;
+  }
+  .price-value .unit {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-500);
+  }
+  .price-desc {
+    font-size: 13px;
+    color: var(--gray-500);
+    line-height: 1.5;
+  }
+  .price-disclaimer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--gray-500);
+    font-style: italic;
+  }
+
+  /* === GALLERY === */
+  .gallery-section { background: var(--gray-50); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .gallery-item {
+    aspect-ratio: 4/3;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--gray-200);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-500);
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .gallery-placeholder svg { width: 60px; height: 60px; opacity: 0.5; margin-bottom: 8px; }
+  .gallery-placeholder-inner { text-align: center; }
+
+  /* === ABOUT === */
+  .about-section { background: white; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .about-image {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-weight: 700;
+  }
+  .about-text h3 {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 16px;
+  }
+  .about-text p {
+    color: var(--gray-700);
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+  .about-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .feature-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--cream);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .feature-text h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .feature-text p {
+    font-size: 13px;
+    color: var(--gray-500);
+    margin: 0;
+  }
+
+  /* === CONTACT === */
+  .contact-section { background: var(--gray-50); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .contact-card {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .contact-card h3 {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .contact-item {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--cream);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--navy);
+    flex-shrink: 0;
+  }
+  .contact-info { flex: 1; min-width: 0; }
+  .contact-info .label {
+    font-size: 12px;
+    color: var(--gray-500);
+    margin-bottom: 2px;
+    font-weight: 500;
+  }
+  .contact-info .value {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    text-decoration: none;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    display: block;
+  }
+  .contact-info .value:hover { color: var(--gold); }
+
+  .map-container {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+    min-height: 400px;
+    background: var(--gray-200);
+  }
+  .map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* === FOOTER === */
+  footer {
+    background: var(--navy-dark);
+    color: rgba(255,255,255,0.7);
+    padding: 40px 0 24px;
+    text-align: center;
+  }
+  footer .footer-logo {
+    color: var(--gold-light);
+    font-weight: 900;
+    font-size: 20px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+  footer p { font-size: 14px; margin-bottom: 8px; }
+  .footer-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 24px auto;
+    max-width: 200px;
+  }
+  .footer-copy { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--navy);
+      flex-direction: column;
+      padding: 16px 24px;
+      gap: 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .nav-links.active { display: flex; }
+    .mobile-toggle { display: block; }
+    .hero h1 { font-size: 32px; }
+    .hero .tagline { font-size: 16px; }
+    .section-title { font-size: 28px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .about-features { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container nav-inner">
+    <div class="nav-logo">
+      <!-- Mini Logo: navy outer + cream inner (different from gold) -->
+      <svg width="36" height="36" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(50,50)">
+          <path d="M -35 -35 L 35 -35 L 35 18 L 0 42 L -35 18 Z" fill="#d4a44a"/>
+          <path d="M -30 -30 L 30 -30 L 30 14 L 0 36 L -30 14 Z" fill="#1e3a5f"/>
+          <text x="0" y="6" text-anchor="middle" font-family="Inter, Arial Black, sans-serif" font-size="26" font-weight="900" fill="#faf7f0">CK</text>
+        </g>
+      </svg>
+      <div class="nav-logo-text">CK <span>STEEL</span></div>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#prices">ราคารับซื้อ</a></li>
+      <li><a href="#gallery">แกลเลอรี่</a></li>
+      <li><a href="#about">เกี่ยวกับเรา</a></li>
+      <li><a href="#contact">ติดต่อ</a></li>
+    </ul>
+    <button class="mobile-toggle" onclick="document.getElementById('navLinks').classList.toggle('active')" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-content">
+    <div class="hero-logo">
+      <!-- Full Logo - แบบที่ 7 ปรับสี:
+           - ขอบนอก: ทองนวล (#d4a44a)
+           - ในโล่: น้ำเงินเข้ม (#152a47)
+           - ตัวอักษร: สีครีม (#faf7f0) - เปลี่ยนจากทองให้ไม่ชนกับขอบ
+           - แถบบน-ล่าง: ทองนวล
+      -->
+      <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(140,135)">
+          <path d="M -100 -95 L 100 -95 L 100 55 L 0 115 L -100 55 Z" fill="#d4a44a"/>
+          <path d="M -88 -83 L 88 -83 L 88 50 L 0 102 L -88 50 Z" fill="#152a47"/>
+          <path d="M -88 -83 L 88 -83 L 88 -65 L -88 -65 Z" fill="#d4a44a"/>
+          <path d="M -88 35 L 88 35 L 88 50 L 0 102 L -88 50 Z" fill="#d4a44a"/>
+          <text x="0" y="18" text-anchor="middle" font-family="Inter, Arial Black, sans-serif" font-size="82" font-weight="900" fill="#faf7f0" letter-spacing="-2">CK</text>
+          <text x="0" y="-70" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="900" fill="#152a47" letter-spacing="5">STEEL SCRAP</text>
+          <text x="0" y="65" text-anchor="middle" font-family="Noto Sans Thai, sans-serif" font-size="12" font-weight="900" fill="#152a47" letter-spacing="3">ร้าน ซี เค</text>
+        </g>
+      </svg>
+    </div>
+    <h1>ร้าน ซี <span class="accent">เค</span></h1>
+    <p class="tagline">รับซื้อเศษเหล็ก ขี้กลึงเหล็ก ทุกชนิด ราคายุติธรรม</p>
+    <div class="hero-cta">
+      <a href="#prices" class="btn btn-primary">
+        ดูราคารับซื้อ
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </a>
+      <a href="tel:0896797979" class="btn btn-secondary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        โทร 089-679-7979
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- PRICES -->
+<section class="price-section" id="prices">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">ราคารับซื้อล่าสุด</div>
+      <h2 class="section-title">ตารางราคารับซื้อเศษเหล็ก</h2>
+      <p class="section-subtitle">ราคาอาจมีการเปลี่ยนแปลงตามตลาด กรุณาโทรสอบถามก่อนนำมาขาย</p>
+    </div>
+    <div class="price-update-wrap">
+      <div class="price-update">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        อัพเดตล่าสุด: <strong>15 พฤษภาคม 2569</strong>
+      </div>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-card-header">
+          <h3>เหล็กปั๊ม</h3>
+          <span class="price-badge hot">ราคาดี</span>
+        </div>
+        <div class="price-value">11.10 <span class="unit">บาท/กก.</span></div>
+        <p class="price-desc">เศษเหล็กจากงานปั๊มขึ้นรูป ชิ้นเล็กชิ้นใหญ่</p>
+      </div>
+      <div class="price-card">
+        <div class="price-card-header">
+          <h3>เหล็กหนาสั้น</h3>
+          <span class="price-badge">มาตรฐาน</span>
+        </div>
+        <div class="price-value">11.00 <span class="unit">บาท/กก.</span></div>
+        <p class="price-desc">เหล็กหนาขนาดสั้น ตัดง่ายต่อการขนส่ง</p>
+      </div>
+      <div class="price-card">
+        <div class="price-card-header">
+          <h3>เหล็กหนายาว / สปอต</h3>
+          <span class="price-badge">มาตรฐาน</span>
+        </div>
+        <div class="price-value">10.40 <span class="unit">บาท/กก.</span></div>
+        <p class="price-desc">เหล็กหนายาว เหล็กสปอตขนาดใหญ่</p>
+      </div>
+      <div class="price-card">
+        <div class="price-card-header">
+          <h3>เหล็กคละ</h3>
+          <span class="price-badge">มาตรฐาน</span>
+        </div>
+        <div class="price-value">10.20 <span class="unit">บาท/กก.</span></div>
+        <p class="price-desc">เหล็กรวมหลายประเภท ปนกันได้</p>
+      </div>
+      <div class="price-card">
+        <div class="price-card-header">
+          <h3>เหล็กบาง</h3>
+          <span class="price-badge">มาตรฐาน</span>
+        </div>
+        <div class="price-value">10.00 <span class="unit">บาท/กก.</span></div>
+        <p class="price-desc">เหล็กบางต่ำกว่า 5 มม. เหล็กแผ่น เหล็กรีดเย็น</p>
+      </div>
+      <div class="price-card">
+        <div class="price-card-header">
+          <h3>ขี้กลึงเหล็ก</h3>
+          <span class="price-badge hot">รับซื้อเสมอ</span>
+        </div>
+        <div class="price-value">7.20 <span class="unit">บาท/กก.</span></div>
+        <p class="price-desc">ขี้กลึงจากงานกลึง CNC ต้องแห้งสะอาด ไม่ปนน้ำมัน</p>
+      </div>
+    </div>
+    <p class="price-disclaimer">* ราคาข้างต้นเป็นราคารับซื้อหน้าร้าน อาจเปลี่ยนแปลงตามคุณภาพและปริมาณ</p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">แกลเลอรี่</div>
+      <h2 class="section-title">รูปร้านและรูปงาน</h2>
+      <p class="section-subtitle">ภาพบรรยากาศหน้าร้าน รถบรรทุก และเศษเหล็กที่เรารับซื้อ</p>
+    </div>
+    <div class="gallery-grid">
+      <!-- 
+        ====== วิธีใส่รูปแกลเลอรี่ ======
+        เปลี่ยนแต่ละ <div class="gallery-item"> เป็นรูปจริงโดยใช้รูปแบบนี้:
+
+        <div class="gallery-item">
+          <img src="images/หน้าร้าน.jpg" alt="รูปหน้าร้าน">
+        </div>
+
+        2 วิธีในการใส่รูป:
+        วิธีที่ 1 - ใช้ไฟล์รูปในเครื่อง:
+          - สร้างโฟลเดอร์ชื่อ "images" ไว้ข้างไฟล์ HTML
+          - copy ไฟล์รูปเข้าไป แล้วใส่ src="images/ชื่อไฟล์.jpg"
+        วิธีที่ 2 - ใช้ลิงก์รูปจากเน็ต:
+          - คลิกขวารูปบน Facebook → คัดลอกที่อยู่รูปภาพ
+          - ใส่ src="https://...ลิงก์รูป..."
+      -->
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="gallery-placeholder-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div>รูปหน้าร้าน</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="gallery-placeholder-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div>เศษเหล็กกองใหญ่</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="gallery-placeholder-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div>รถบรรทุกขนเหล็ก</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="gallery-placeholder-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div>ขี้กลึงเหล็ก</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="gallery-placeholder-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div>เครื่องชั่งน้ำหนัก</div>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-placeholder">
+          <div class="gallery-placeholder-inner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg>
+            <div>ทีมงานพร้อมรับซื้อ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <div style="text-align:center;">
+          <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <g transform="translate(50,50)">
+              <path d="M -35 -35 L 35 -35 L 35 18 L 0 42 L -35 18 Z" fill="#d4a44a"/>
+              <path d="M -30 -30 L 30 -30 L 30 14 L 0 36 L -30 14 Z" fill="#152a47"/>
+              <text x="0" y="6" text-anchor="middle" font-family="Inter, Arial Black, sans-serif" font-size="26" font-weight="900" fill="#faf7f0">CK</text>
+            </g>
+          </svg>
+          <div style="margin-top:12px;font-size:14px;letter-spacing:3px;">EST. 2010</div>
+        </div>
+      </div>
+      <div class="about-text">
+        <div class="section-label">เกี่ยวกับเรา</div>
+        <h3>ประสบการณ์รับซื้อเศษเหล็ก<br>มากกว่า 15 ปี</h3>
+        <p>ร้าน ซี เค (CK Steel) เปิดให้บริการมาตั้งแต่ปี 2553 รับซื้อเศษเหล็กและขี้กลึงเหล็กจากโรงงาน ร้านกลึง และบุคคลทั่วไป ตั้งอยู่บนถนนบางนา-ตราด กม. 30</p>
+        <p>เรายึดมั่นในความซื่อสัตย์ ชั่งน้ำหนักด้วยเครื่องชั่งมาตรฐาน ราคาเป็นธรรม จ่ายเงินสดทันที</p>
+        <div class="about-features">
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+            </div>
+            <div class="feature-text">
+              <h4>ราคายุติธรรม</h4>
+              <p>อัพเดตราคาทุกวัน</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="feature-text">
+              <h4>จ่ายเงินสด</h4>
+              <p>ทันทีหลังชั่งเสร็จ</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            </div>
+            <div class="feature-text">
+              <h4>มีรถไปรับ</h4>
+              <p>สำหรับจำนวนมาก</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            </div>
+            <div class="feature-text">
+              <h4>เชื่อถือได้</h4>
+              <p>ดำเนินงานมา 15 ปี</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">ติดต่อเรา</div>
+      <h2 class="section-title">มาขายเศษเหล็กกับเรา</h2>
+      <p class="section-subtitle">เปิดทุกวัน 8:00 - 18:00 น. สอบถามราคาก่อนได้ ไม่บังคับขาย</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>ช่องทางติดต่อ</h3>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="contact-info">
+            <div class="label">โทรศัพท์ (คุณเฟิสท์)</div>
+            <a href="tel:0896797979" class="value">089-679-7979</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </div>
+          <div class="contact-info">
+            <div class="label">LINE ID</div>
+            <a href="https://line.me/ti/p/~firstac123" target="_blank" class="value">firstac123</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </div>
+          <div class="contact-info">
+            <div class="label">Facebook</div>
+            <a href="https://www.facebook.com/CKsteel30" target="_blank" class="value">CK Steel รับซื้อเศษเหล็ก ขี้กลึง</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="contact-info">
+            <div class="label">ที่อยู่</div>
+            <span class="value" style="font-size:14px;font-weight:500;line-height:1.5;">เลขที่ 238 หมู่ 5<br>ถ.บางนา-ตราด กม.30 (ฝั่งขาออก)<br>ต.บางบ่อ อ.บางบ่อ<br>จ.สมุทรปราการ</span>
+          </div>
+        </div>
+      </div>
+      <div class="map-container">
+        <iframe 
+          src="https://www.google.com/maps?q=13.5821745,100.8684671&hl=th&z=17&output=embed"
+          allowfullscreen 
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="แผนที่ร้าน CK Steel"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-logo">CK STEEL</div>
+    <p>ร้าน ซี เค รับซื้อเศษเหล็ก ขี้กลึงเหล็ก ทุกชนิด</p>
+    <p>เปิดทุกวัน 8:00 - 18:00 น. โทร 089-679-7979</p>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">© 2569 CK Steel. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
